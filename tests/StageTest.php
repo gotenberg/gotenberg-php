@@ -120,6 +120,7 @@ final class StageTest extends TestCase
             ['title' => 'Title', 'author' => 'Author', 'subject' => 'Subject', 'keywords' => 'Keywords', 'creator' => 'Creator', 'producer' => 'Producer', 'creationDate' => 'D:20260101120000Z', 'modDate' => 'D:20260102120000Z'],
         ];
 
+        yield 'clear metadata' => [static fn (): Stage => Stage::clearMetadata(), '{"op":"clear-metadata"}', []];
         yield 'set metadata partially' => [static fn (): Stage => Stage::setMetadata(title: 'Title'), '{"op":"set-metadata","title":"Title"}', ['title' => 'Title']];
         yield 'set bookmarks' => [
             (static fn (): Stage => Stage::setBookmarks([['title' => 'Summary', 'pageNumber' => 1, 'children' => [['title' => 'Figures', 'pageNumber' => 2]]]])),

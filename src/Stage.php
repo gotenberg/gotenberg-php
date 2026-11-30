@@ -248,6 +248,15 @@ final readonly class Stage implements JsonSerializable
     }
 
     /**
+     * Removes the document information and the XMP metadata. The PDF is
+     * rewritten, so the old values do not remain in the file.
+     */
+    public static function clearMetadata(): self
+    {
+        return self::of('clear-metadata');
+    }
+
+    /**
      * Replaces the bookmarks.
      *
      * @param list<array{title: string, pageNumber: int, children?: list<array<string,mixed>>}> $bookmarks
@@ -513,8 +522,9 @@ final readonly class Stage implements JsonSerializable
 
     /**
      * Lets a stage that rewrites the PDF remove its signatures: merge, split,
-     * select, delete, insert, compose, flatten-form, flatten-transparency,
-     * convert-colors, redact, optimize, encrypt, decrypt and remediate. A
+     * select, delete, insert, compose, clear-metadata, flatten-form,
+     * flatten-transparency, convert-colors, redact, optimize, encrypt, decrypt
+     * and remediate. A
      * signature covers the bytes of the file it was made in, so no rewrite
      * keeps it, and Gotenberg refuses to rewrite a signed PDF without it. The
      * signatures go, and their visible appearance stays on the page.
