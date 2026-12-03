@@ -133,6 +133,18 @@ class LibreOffice
     }
 
     /**
+     * Fails the conversion with a 409 when the document uses fonts that are
+     * not installed on the server. Without it, Gotenberg converts with
+     * replacement fonts and logs a warning.
+     */
+    public function failOnMissingFonts(bool $fail = true): static
+    {
+        $this->formValue('failOnMissingFonts', $fail);
+
+        return $this;
+    }
+
+    /**
      * Specifies whether form fields are exported as widgets or only their fixed
      * print representation is exported.
      */

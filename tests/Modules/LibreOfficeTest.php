@@ -48,6 +48,7 @@ final class LibreOfficeTest extends TestCase
                 ->skipEmptyPages()
                 ->updateIndexes(false)
                 ->showTrackedChanges()
+                ->failOnMissingFonts()
                 ->exportFormFields(false)
                 ->allowDuplicateFieldNames()
                 ->nativeBookmarks(false)
@@ -101,6 +102,7 @@ final class LibreOfficeTest extends TestCase
                 ['skipEmptyPages', 'true'],
                 ['updateIndexes', 'false'],
                 ['showTrackedChanges', 'true'],
+                ['failOnMissingFonts', 'true'],
                 ['exportFormFields', 'false'],
                 ['allowDuplicateFieldNames', 'true'],
                 ['nativeBookmarks', 'false'],
