@@ -64,6 +64,7 @@ final class ChromiumPdfTest extends TestCase
                 ->failOnResourceHttpStatusCodes(404)
                 ->ignoreResourceHttpStatusDomains('example.com')
                 ->failOnResourceLoadingFailed()
+                ->ignoreResourceLoadingFailedDomains('sentry.io')
                 ->failOnConsoleExceptions()
                 ->failOnConsoleMessageTypes(ConsoleMessageType::Error, ConsoleMessageType::Warning)
                 ->skipNetworkIdleEvent(false)
@@ -102,6 +103,7 @@ final class ChromiumPdfTest extends TestCase
                 ['failOnResourceHttpStatusCodes', '[404]'],
                 ['ignoreResourceHttpStatusDomains', '["example.com"]'],
                 ['failOnResourceLoadingFailed', 'true'],
+                ['ignoreResourceLoadingFailedDomains', '["sentry.io"]'],
                 ['failOnConsoleExceptions', 'true'],
                 ['failOnConsoleMessageTypes', '["error","warning"]'],
                 ['skipNetworkIdleEvent', 'false'],

@@ -184,6 +184,17 @@ trait ChromiumMultipartFormDataModule
     }
 
     /**
+     * Excludes resources from failOnResourceLoadingFailed checks based on
+     * their hostname.
+     */
+    public function ignoreResourceLoadingFailedDomains(string ...$domains): static
+    {
+        $this->formValue('ignoreResourceLoadingFailedDomains', json_encode(array_values($domains), JSON_THROW_ON_ERROR));
+
+        return $this;
+    }
+
+    /**
      * Forces Gotenberg to return a 409 Conflict response if there are
      * exceptions in the Chromium console.
      */
