@@ -11,7 +11,7 @@ use function class_exists;
 use function is_string;
 use function mb_strlen;
 use function sprintf;
-use function str_contains;
+use function substr_count;
 
 final class FormFileConstraint extends Constraint
 {
@@ -44,13 +44,13 @@ final class FormFileConstraint extends Constraint
             $needle .= ' Content-Type: ' . $this->contentType;
         }
 
-        return str_contains($other, $needle);
+        return substr_count($other, $needle) === 1;
     }
 
     public function toString(): string
     {
         return sprintf(
-            'contains the form file "%s" with content length %d for field "%s"',
+            'contains the form file "%s" with content length %d for field "%s" exactly once',
             $this->filename,
             mb_strlen($this->content),
             $this->fieldName,

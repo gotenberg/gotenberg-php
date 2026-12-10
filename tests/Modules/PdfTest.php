@@ -51,6 +51,21 @@ final class PdfTest extends TestCase
             ],
         ];
 
+        yield 'pipe uploads a file read by several stages once' => [
+            (static fn (): RequestInterface => Gotenberg::pdf('https://my.url')
+                ->stages(
+                    Stage::stampPdf(Stream::string('stamps.pdf', 'Stamps content'), sourcePage: 1, pages: '1'),
+                    Stage::stampPdf(Stream::string('stamps.pdf', 'Stamps content'), sourcePage: 2, pages: '4'),
+                )
+                ->pipe(Stream::string('report.pdf', 'Report content'))),
+            '/forms/pdf/pipe',
+            [['stages', '[{"op":"stamp-pdf","source":"stamps.pdf","sourcePage":1,"pages":"1"},{"op":"stamp-pdf","source":"stamps.pdf","sourcePage":2,"pages":"4"}]']],
+            [
+                ['files', 'stamps.pdf', 'Stamps content', 'application/pdf'],
+                ['files', 'report.pdf', 'Report content', 'application/pdf'],
+            ],
+        ];
+
         yield 'pipe without merge keeps the names' => [
             (static fn (): RequestInterface => Gotenberg::pdf('https://my.url')
                 ->stages(Stage::splitEvery(1))

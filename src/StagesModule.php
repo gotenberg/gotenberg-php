@@ -18,6 +18,9 @@ trait StagesModule
     private Index|null $index = null;
     private bool $merge       = false;
 
+    /** @var array<string, true> */
+    private array $stageFilenames = [];
+
     /**
      * Overrides the default index generator that keeps the files in the order
      * you pass them when a merge stage runs. Gotenberg merges the files in the
@@ -46,7 +49,9 @@ trait StagesModule
     }
 
     /**
-     * Uploads the files a stage reads, and records whether it merges.
+     * Uploads the files a stage reads, and records whether it merges. A stage
+     * refers to a file by its name, so each name is uploaded once, however
+     * many stages read it.
      */
     private function stageFiles(Stage $stage): void
     {
@@ -55,6 +60,11 @@ trait StagesModule
         }
 
         foreach ($stage->files() as $file) {
+            if (isset($this->stageFilenames[$file->filename])) {
+                continue;
+            }
+
+            $this->stageFilenames[$file->filename] = true;
             $this->formFile($file);
         }
     }
