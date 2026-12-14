@@ -145,6 +145,18 @@ class LibreOffice
     }
 
     /**
+     * Shrinks the document's embedded pictures so that their longer edge is at
+     * most the given number of pixels before the conversion, which bounds the
+     * memory LibreOffice needs. 0 keeps the pictures as they are.
+     */
+    public function downscaleImagesTo(int $pixels): static
+    {
+        $this->formValue('downscaleImagesTo', $pixels);
+
+        return $this;
+    }
+
+    /**
      * Specifies whether form fields are exported as widgets or only their fixed
      * print representation is exported.
      */
