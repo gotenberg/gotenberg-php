@@ -50,6 +50,7 @@ final class LibreOfficeTest extends TestCase
                 ->showTrackedChanges()
                 ->failOnMissingFonts()
                 ->downscaleImagesTo(3072)
+                ->pagesPerExport(10)
                 ->exportFormFields(false)
                 ->allowDuplicateFieldNames()
                 ->nativeBookmarks(false)
@@ -105,6 +106,7 @@ final class LibreOfficeTest extends TestCase
                 ['showTrackedChanges', 'true'],
                 ['failOnMissingFonts', 'true'],
                 ['downscaleImagesTo', '3072'],
+                ['pagesPerExport', '10'],
                 ['exportFormFields', 'false'],
                 ['allowDuplicateFieldNames', 'true'],
                 ['nativeBookmarks', 'false'],

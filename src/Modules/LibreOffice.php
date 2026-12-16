@@ -157,6 +157,19 @@ class LibreOffice
     }
 
     /**
+     * Exports a document of more pages in parts of the given number of pages,
+     * each from a fresh load, then merges them into one PDF, which bounds the
+     * memory LibreOffice holds for pictures to one part. 0 converts in one
+     * export.
+     */
+    public function pagesPerExport(int $pages): static
+    {
+        $this->formValue('pagesPerExport', $pages);
+
+        return $this;
+    }
+
+    /**
      * Specifies whether form fields are exported as widgets or only their fixed
      * print representation is exported.
      */
