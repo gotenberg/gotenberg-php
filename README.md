@@ -113,6 +113,9 @@ Gotenberg::chromium($apiUrl)
     ->url('https://my.url');
 ```
 
+> [!IMPORTANT]
+> Create a new builder for each request. A builder keeps everything you give it, so using it twice sends the first document again.
+
 > [!TIP]
 > Head to the [documentation](https://gotenberg.dev/) to learn about all possibilities.
 
