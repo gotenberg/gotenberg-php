@@ -18,7 +18,8 @@ trait DocumentModule
     /**
      * Sets the margins, using various units such as 72pt, 96px, 1in, 25.4mm,
      * 2.54cm, or 6pc. The default unit is inches when not specified. A side left
-     * to null keeps its default: the document's own margin, or 0.39 for a page.
+     * to null keeps its default: the document's own margin, or 0.39 for a page, an
+     * email or a book.
      */
     public function margins(
         float|string|null $top = null,

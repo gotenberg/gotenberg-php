@@ -93,11 +93,12 @@ use Gotenberg\Gotenberg;
 
 Gotenberg::convert($apiUrl);     // Documents, HTML and Markdown, on every image.
 Gotenberg::chromium($apiUrl);    // URLs, pages that need JavaScript, screenshots.
-Gotenberg::libreOffice($apiUrl); // More than 100 formats, such as .doc and .rtf.
+Gotenberg::libreOffice($apiUrl); // More than 100 formats, such as .doc and .xls.
 Gotenberg::pdf($apiUrl);         // PDFs you already have.
 ```
 
-The `convert` module requires Gotenberg 9.17 or later. See [Choose a converter](https://gotenberg.dev/docs/convert/choose).
+The `convert` module requires Gotenberg 9.17 or later. RTF documents, emails, EPUB books, Windows metafiles and the
+`dropPdf` option of a stage require 9.18 or later. See [Choose a converter](https://gotenberg.dev/docs/convert/choose).
 
 Each of these modules offers a variety of methods to populate a *multipart/form-data* request.
 

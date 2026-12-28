@@ -73,8 +73,8 @@ class Convert
     }
 
     /**
-     * Puts each sheet of a spreadsheet, or the whole text document or page, on one
-     * page, as tall as its content.
+     * Puts each sheet of a spreadsheet, or the whole text document, email or page,
+     * on one page, as tall as its content.
      */
     public function singlePage(): static
     {
@@ -117,8 +117,8 @@ class Convert
     }
 
     /**
-     * Fails the conversion with a 422 rather than reduce a picture past a limit, or
-     * leave it out. Without it, the Gotenberg-Warnings header says so.
+     * Fails the conversion with a 422 rather than reduce a picture, or simplify a
+     * drawing, past a limit. Without it, the Gotenberg-Warnings header says so.
      */
     public function failOnLimitReached(bool $fail = true): static
     {
@@ -431,9 +431,11 @@ class Convert
     }
 
     /**
-     * Converts Word, Excel, PowerPoint, OpenDocument, CSV, text and picture
-     * files. Gotenberg returns one PDF per document, in a ZIP archive when there
-     * are several, unless a merge stage joins them in the order of the arguments.
+     * Converts Word, Excel, PowerPoint, OpenDocument, RTF, CSV, text and picture
+     * files, emails (.eml, .msg) and EPUB books. The files attached to an email are
+     * attached to its PDF. Gotenberg returns one PDF per document, in a ZIP archive
+     * when there are several, unless a merge stage joins them in the order of the
+     * arguments.
      */
     public function documents(Stream ...$files): RequestInterface
     {
