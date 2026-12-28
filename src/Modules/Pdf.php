@@ -46,7 +46,7 @@ class Pdf
 
     /**
      * Runs the stages set with stages() on the PDFs, in order.
-     * Gotenberg returns the PDF, or a ZIP archive when several PDFs come out.
+     * Gotenberg returns the file, or a ZIP archive when several files come out.
      */
     public function pipe(Stream ...$pdfs): RequestInterface
     {
@@ -58,7 +58,7 @@ class Pdf
 
     /**
      * Runs one stage on the PDFs, through its own route, /forms/pdf/{op}.
-     * Gotenberg returns the PDF, or a ZIP archive when several PDFs come out.
+     * Gotenberg returns the file, or a ZIP archive when several files come out.
      */
     public function run(Stage $stage, Stream ...$pdfs): RequestInterface
     {

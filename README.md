@@ -177,6 +177,11 @@ Gotenberg::libreOffice($apiUrl)
         Stream::path($pathToXlsx)
     );
 
+// Returns an image of the first page, without the PDF.
+Gotenberg::convert($apiUrl)
+    ->stages(Stage::render(pages: '1', dropPdf: true))
+    ->documents(Stream::path($pathToDocx));
+
 // The pdf module runs stages on the PDFs you upload, through /forms/pdf/pipe...
 Gotenberg::pdf($apiUrl)
     ->stages(

@@ -475,30 +475,35 @@ final readonly class Stage implements JsonSerializable
     }
 
     /**
-     * Draws pages as images.
+     * Draws pages as images. $dropPdf leaves the PDF out of the response: one
+     * page then comes back as an image, without a ZIP archive. It comes last in a
+     * list of stages.
      */
     public static function render(
         string|Pages|null $pages = null,
         int|null $dpi = null,
         RenderFormat|null $format = null,
         int|null $quality = null,
+        bool|null $dropPdf = null,
     ): self {
         return self::of('render', [
             'pages' => $pages,
             'dpi' => $dpi,
             'format' => $format,
             'quality' => $quality,
+            'dropPdf' => $dropPdf,
         ]);
     }
 
     /**
      * Returns the files the PDF embeds, every one, or the one $name gives.
      * Each comes back named after the PDF, then after itself, such as
-     * invoice_factur-x.xml. It comes last in a list of stages.
+     * invoice_factur-x.xml. $dropPdf leaves the PDF out of the response. It
+     * comes last in a list of stages.
      */
-    public static function extractAttachments(string|null $name = null): self
+    public static function extractAttachments(string|null $name = null, bool|null $dropPdf = null): self
     {
-        return self::of('extract-attachments', ['name' => $name]);
+        return self::of('extract-attachments', ['name' => $name, 'dropPdf' => $dropPdf]);
     }
 
     /**
@@ -508,7 +513,8 @@ final readonly class Stage implements JsonSerializable
      * numbers, and $annotations the text of annotations. TextFormat::Markdown
      * writes a .md file instead, with the headings, lists, tables and links
      * the PDF's structure gives; the Chromium and LibreOffice routes then
-     * print a tagged PDF. It comes last in a list of stages.
+     * print a tagged PDF. $dropPdf leaves the PDF out of the response. It comes
+     * last in a list of stages.
      */
     public static function extractText(
         string|Pages|null $pages = null,
@@ -516,6 +522,7 @@ final readonly class Stage implements JsonSerializable
         bool|null $artifacts = null,
         bool|null $annotations = null,
         TextFormat|null $format = null,
+        bool|null $dropPdf = null,
     ): self {
         return self::of('extract-text', [
             'pages' => $pages,
@@ -523,6 +530,7 @@ final readonly class Stage implements JsonSerializable
             'invisible' => $invisible,
             'artifacts' => $artifacts,
             'annotations' => $annotations,
+            'dropPdf' => $dropPdf,
         ]);
     }
 

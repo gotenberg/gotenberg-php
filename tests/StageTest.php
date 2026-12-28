@@ -229,11 +229,23 @@ final class StageTest extends TestCase
             ['pages' => '1', 'dpi' => '300', 'format' => 'jpeg', 'quality' => '80'],
         ];
 
+        yield 'render without the PDF' => [
+            (static fn (): Stage => Stage::render('1', dropPdf: true)),
+            '{"op":"render","pages":"1","dropPdf":true}',
+            ['pages' => '1', 'dropPdf' => 'true'],
+        ];
+
         yield 'extract attachments' => [static fn (): Stage => Stage::extractAttachments(), '{"op":"extract-attachments"}', []];
         yield 'extract one attachment' => [
             (static fn (): Stage => Stage::extractAttachments('factur-x.xml')),
             '{"op":"extract-attachments","name":"factur-x.xml"}',
             ['name' => 'factur-x.xml'],
+        ];
+
+        yield 'extract attachments without the PDF' => [
+            (static fn (): Stage => Stage::extractAttachments(dropPdf: true)),
+            '{"op":"extract-attachments","dropPdf":true}',
+            ['dropPdf' => 'true'],
         ];
 
         yield 'extract text' => [static fn (): Stage => Stage::extractText(), '{"op":"extract-text"}', []];
@@ -247,6 +259,12 @@ final class StageTest extends TestCase
             (static fn (): Stage => Stage::extractText(format: TextFormat::Markdown)),
             '{"op":"extract-text","format":"markdown"}',
             ['format' => 'markdown'],
+        ];
+
+        yield 'extract text without the PDF' => [
+            (static fn (): Stage => Stage::extractText(format: TextFormat::Markdown, dropPdf: true)),
+            '{"op":"extract-text","format":"markdown","dropPdf":true}',
+            ['format' => 'markdown', 'dropPdf' => 'true'],
         ];
     }
 }
