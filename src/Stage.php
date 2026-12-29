@@ -425,6 +425,7 @@ final readonly class Stage implements JsonSerializable
         FacturXLevel|null $level = null,
         FacturXDocumentType|null $documentType = null,
         string|null $title = null,
+        bool|null $dropSignatures = null,
     ): self {
         return self::of('remediate', [
             'profile' => $profile,
@@ -435,6 +436,7 @@ final readonly class Stage implements JsonSerializable
             'level' => $level,
             'documentType' => $documentType,
             'title' => $title,
+            'dropSignatures' => $dropSignatures,
         ]);
     }
 

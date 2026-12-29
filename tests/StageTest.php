@@ -210,6 +210,12 @@ final class StageTest extends TestCase
             ['invoice.xml'],
         ];
 
+        yield 'remediate and drop signatures' => [
+            (static fn (): Stage => Stage::remediate(Profile::PdfUa1, 'en-US', dropSignatures: true)),
+            '{"op":"remediate","profile":"PDF\/UA-1","language":"en-US","dropSignatures":true}',
+            ['profile' => 'PDF/UA-1', 'language' => 'en-US', 'dropSignatures' => 'true'],
+        ];
+
         yield 'sign' => [
             (static fn (): Stage => Stage::sign($cert, $key, 'pass', 'Approval', 'Paris', 'me@example.com', 'Me', true, 'https://tsa.example.com')),
             '{"op":"sign","certificate":"cert.pem","key":"key.pem","certificatePassword":"pass","reason":"Approval","location":"Paris","contactInfo":"me@example.com","name":"Me","pades":true,"timestampUrl":"https:\/\/tsa.example.com"}',
