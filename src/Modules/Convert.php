@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Gotenberg\Modules;
 
+use Gotenberg\EmailAttachments;
 use Gotenberg\MultipartFormDataModule;
 use Gotenberg\Pages;
 use Gotenberg\PaperSize;
@@ -249,6 +250,18 @@ class Convert
     public function slidesPerPage(int $slides): static
     {
         $this->formValue('slidesPerPage', $slides);
+
+        return $this;
+    }
+
+    /**
+     * Emails: attaches the attached files to the PDF, only lists them, or merges
+     * their pages after the email. A file Gotenberg can't merge stays attached, and
+     * the Gotenberg-Warnings header says so.
+     */
+    public function emailAttachments(EmailAttachments $attachments): static
+    {
+        $this->formValue('emailAttachments', $attachments->value);
 
         return $this;
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Gotenberg\Test\Modules;
 
 use Closure;
+use Gotenberg\EmailAttachments;
 use Gotenberg\Gotenberg;
 use Gotenberg\Modules\ChromiumCookie;
 use Gotenberg\Pages;
@@ -125,6 +126,17 @@ final class ConvertTest extends TestCase
                 ['files', '1_a.xlsx', 'Excel content'],
             ],
         ];
+
+        foreach (EmailAttachments::cases() as $attachments) {
+            yield 'email with its attached files ' . $attachments->value => [
+                (static fn (): RequestInterface => Gotenberg::convert('https://my.url')
+                    ->emailAttachments($attachments)
+                    ->documents(Stream::string('my.eml', 'Email content'))),
+                '/forms/convert',
+                [['emailAttachments', $attachments->value]],
+                [['files', 'my.eml', 'Email content']],
+            ];
+        }
 
         yield 'html with every option' => [
             (static fn (): RequestInterface => Gotenberg::convert('https://my.url')

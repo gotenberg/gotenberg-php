@@ -98,7 +98,8 @@ Gotenberg::pdf($apiUrl);         // PDFs you already have.
 ```
 
 The `convert` module requires Gotenberg 9.17 or later. RTF documents, emails, EPUB books, Windows metafiles and the
-`dropPdf` option of a stage require 9.18 or later. See [Choose a converter](https://gotenberg.dev/docs/convert/choose).
+`dropPdf` option of a stage require 9.18 or later, and `emailAttachments()` 9.19 or later. See
+[Choose a converter](https://gotenberg.dev/docs/convert/choose).
 
 Each of these modules offers a variety of methods to populate a *multipart/form-data* request.
 
